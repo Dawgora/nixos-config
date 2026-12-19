@@ -27,13 +27,10 @@ let
   # Rootful Xwayland doesn't resize with its window, so this is the middle Dell's mode
   geometry = "2560x1440";
 
-  # APT on Electron 43: nixpkgs runs APT on its default `electron`, and with Electron 45
-  # (lock update 2026-11) the price check stopped working in the session: APT gets the
-  # hotkey (`Action type: copy-item`) but never opens the panel. The same APT on
-  # `electron_43-bin` works (tested 2026-11-14). An Xwayland pin didn't help.
-  # Drop the override when a newer Electron is tested to work, or when nixpkgs removes
-  # electron_43 (evaluation then fails here).
-  awakened-poe-trade-e43 = pkgs.awakened-poe-trade.override { electron = pkgs.electron_43-bin; };
+  # APT from nixpkgs: since 3.30.103 it's an AppImage wrap with its own Electron 40
+  # (EOL, so it's permitted as insecure in hosts/main). The old electron_43 override
+  # is gone because the package no longer takes `electron`.
+  # Ctrl+D history: broken on Electron 45, fine on 43 (2026-11-14); retest on 40.
 
   poe-session = pkgs.writeShellApplication {
     name = "poe-session";
@@ -41,7 +38,7 @@ let
       xwayland
       picom
       openbox
-      awakened-poe-trade-e43
+      awakened-poe-trade
       xdotool
       coreutils
       procps

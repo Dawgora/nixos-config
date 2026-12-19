@@ -57,6 +57,9 @@
       ];
     };
 
+  nixpkgs.config.permittedInsecurePackages = [ "awakened-poe-trade-3.30.103" ];
+
+
   # The daemon only starts for members of the openrazer group
   hardware.openrazer = {
     enable = true; # razer
